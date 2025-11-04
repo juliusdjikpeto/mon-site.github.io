@@ -1,3 +1,3 @@
 function afficherMessage() {
-  alert("Bravo ! Julius Djikpeto t'aime fort 🎉");
+  alert("Bravo ! Tu viens d'acceder au site web de Julius Djikpeto 🎉");
 }
