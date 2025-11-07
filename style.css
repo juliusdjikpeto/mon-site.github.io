@@ -8,11 +8,12 @@ body {
   align-items: center;
   color: white;
   font-family: Arial, sans-serif;
+  overflow: hidden;
 
-  /* Fond à rayures horizontales en nuances de bleu */
+  /* Fond à rayures bleues */
   background: repeating-linear-gradient(
     to bottom,
-    #001f3f,         /* bleu très foncé */
+    #001f3f,
     #001f3f 40px,
     #003366 40px,
     #003366 80px,
@@ -23,10 +24,17 @@ body {
   );
 }
 
-/* === TITRE === */
+/* === ANIMATION DU TITRE (apparition en fondu) === */
 h1 {
   font-size: 2.5em;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: fadeIn 2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* === BOUTON === */
@@ -35,14 +43,40 @@ button {
   color: #004c99;
   border: none;
   padding: 12px 24px;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 1em;
   margin-top: 20px;
-  transition: 0.3s;
+
+  /* Animations combinées */
+  transition: all 0.3s ease;
+  animation:
+    pulse 2s infinite ease-in-out, /* zoom plus rapide */
+    rainbow 5s infinite linear;    /* halo arc-en-ciel */
+
+  box-shadow: 0 0 15px rgba(0, 0, 255, 0.6);
 }
 
+/* === ANIMATION ZOOM / DÉZOOM === */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* === HALO ARC-EN-CIEL === */
+@keyframes rainbow {
+  0% { box-shadow: 0 0 25px red; }
+  16% { box-shadow: 0 0 25px orange; }
+  33% { box-shadow: 0 0 25px yellow; }
+  50% { box-shadow: 0 0 25px green; }
+  66% { box-shadow: 0 0 25px blue; }
+  83% { box-shadow: 0 0 25px indigo; }
+  100% { box-shadow: 0 0 25px violet; }
+}
+
+/* === EFFET AU SURVOL === */
 button:hover {
-  background: #e0e0e0;
-  transform: scale(1.05);
+  transform: scale(1.12);
+  filter: brightness(1.1);
 }
