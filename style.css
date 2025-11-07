@@ -1,24 +1,7 @@
 body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #007bff, #00c6ff);
-  color: white;
-  text-align: center;
-  margin-top: 100px;
-}
-
-h1 {
-  font-size: 2.5em;
-}
-
-button {
-  background: white;
-  color: #007bff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #e0e0e0;
+  background-image: url('ma_photo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
 }
