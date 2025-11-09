@@ -10,7 +10,7 @@ body {
   font-family: Arial, sans-serif;
   overflow: hidden;
 
-  /* Fond à rayures bleues */
+  /* Fond à rayures bleues animées */
   background: repeating-linear-gradient(
     to bottom,
     #001f3f,
@@ -22,9 +22,17 @@ body {
     #0066cc 120px,
     #0066cc 160px
   );
+  background-size: 100% 200%;
+  animation: moveBackground 8s linear infinite;
 }
 
-/* === ANIMATION DU TITRE (apparition en fondu) === */
+/* === ANIMATION DU FOND === */
+@keyframes moveBackground {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; }
+}
+
+/* === TITRE (apparition en fondu) === */
 h1 {
   font-size: 2.5em;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
@@ -51,7 +59,7 @@ button {
   /* Animations combinées */
   transition: all 0.3s ease;
   animation:
-    pulse 2s infinite ease-in-out, /* zoom plus rapide */
+    pulse 2s infinite ease-in-out, /* zoom rapide */
     rainbow 5s infinite linear;    /* halo arc-en-ciel */
 
   box-shadow: 0 0 15px rgba(0, 0, 255, 0.6);
